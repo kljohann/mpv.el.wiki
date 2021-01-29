@@ -38,4 +38,4 @@ of a timestamp when pressing /RET/ in an org buffer:
 
 ```emacs
 (add-hook 'org-open-at-point-functions #'mpv-seek-to-position-at-point)
-`̀ `
+```
