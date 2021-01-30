@@ -26,9 +26,11 @@ the timestamp of the current playback position, if point is in in a timer list:
 ```emacs
 (defun my:mpv/org-metareturn-insert-playback-position ()
   (when-let ((item-beg (org-in-item-p)))
-    (when (save-excursion
-            (goto-char item-beg)
-            (and (not (org-invisible-p)) (org-at-item-timer-p)))
+    (when (and (not org-timer-start-time)
+               (mpv-live-p)
+               (save-excursion
+                 (goto-char item-beg)
+                 (and (not (org-invisible-p)) (org-at-item-timer-p))))
       (mpv-insert-playback-position t))))
 (add-hook 'org-metareturn-hook #'my:mpv/org-metareturn-insert-playback-position)
 ```
