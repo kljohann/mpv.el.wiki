@@ -7,7 +7,7 @@ To create a `mpv:` link type that is completely analogous to `file:` links
 but opens using `mpv-play` instead, use:
 
 ```emacs
-(org-link-set-parameters "mpv" :follow #'my:mpv/stream-if-annex)
+(org-link-set-parameters "mpv" :follow #'mpv-play)
 (defun org-mpv-complete-link (&optional arg)
   (replace-regexp-in-string
    "file:" "mpv:"
