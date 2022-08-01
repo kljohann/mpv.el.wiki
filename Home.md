@@ -7,12 +7,13 @@ To create a `mpv:` link type that is completely analogous to `file:` links
 but opens using `mpv-play` instead, use:
 
 ```emacs
-(org-link-set-parameters "mpv" :follow #'mpv-play)
 (defun org-mpv-complete-link (&optional arg)
   (replace-regexp-in-string
    "file:" "mpv:"
    (org-link-complete-file arg)
    t t))
+(org-link-set-parameters "mpv"
+  :follow #'mpv-play :complete #'org-mpv-complete-link)
 ```
 
 In my transcriptions I use the description list format of `org-timer-item`:
